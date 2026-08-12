@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>HRFlow | Reports</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .report-stat {
+        min-height: 145px;
+      }
+
+      .report-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        margin-bottom: 15px;
+      }
+
+      .report-teal {
+        background: rgba(18, 118, 107, 0.1);
+        color: var(--primary);
+      }
+
+      .report-coral {
+        background: rgba(239, 125, 92, 0.12);
+        color: var(--accent);
+      }
+
+      .report-green {
+        background: rgba(34, 163, 93, 0.1);
+        color: var(--success);
+      }
+
+      .report-warning {
+        background: rgba(238, 166, 64, 0.12);
+        color: #c37b00;
+      }
+
+      .report-stat h2 {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .report-stat small {
+        color: var(--muted);
+      }
+
+      .report-progress {
+        height: 9px;
+        border-radius: 20px;
+        background: var(--border);
+        overflow: hidden;
+      }
+
+      .report-progress-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary);
+      }
+
+      .report-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .report-item-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(18, 118, 107, 0.1);
+        color: var(--primary);
+      }
+
+      .report-item h6 {
+        margin-bottom: 3px;
+        font-weight: 700;
+      }
+
+      .report-item small {
+        color: var(--muted);
+      }
+
+      .report-table-wrapper {
+        max-height: 450px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+
+    <div id="wrapper">
+      <!-- SIDEBAR -->
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo-box">
+            <i class="bi bi-buildings-fill"></i>
+          </div>
+
+          <div class="sidebar-brand-text">
+            <span class="brand-name"> HR<span>Flow</span> </span>
+
+            <span class="brand-sub"> Modern HR Platform </span>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="dashboard.html">
+              <i class="bi bi-grid-1x2-fill"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="employees.html">
+              <i class="bi bi-people-fill"></i>
+              <span>Employees</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="attendance.html">
+              <i class="bi bi-calendar-check-fill"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="Performance.html">
+              <i class="bi bi-graph-up-arrow"></i>
+              <span>Performance</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="payroll.html">
+              <i class="bi bi-cash-stack"></i>
+              <span>Payroll</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="leave.html">
+              <i class="bi bi-calendar2-x"></i>
+              <span>Leave</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link active" href="reports.html">
+              <i class="bi bi-bar-chart-line-fill"></i>
+              <span>Reports</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="settings.html">
+              <i class="bi bi-gear-fill"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <button
+            id="sidebar-toggle-btn"
+            class="sidebar-collapse-btn"
+            title="Toggle Sidebar"
+            type="button"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main id="page-content-wrapper">
+        <!-- TOPBAR -->
+        <div class="content-topbar">
+          <div class="page-titles">
+            <button
+              class="btn btn-sm btn-custom-outline mobile-menu-btn mb-2"
+              id="mobile-toggle"
+              type="button"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+
+            <h1>Reports</h1>
+
+            <p>View summaries and insights across the HRFlow system.</p>
+          </div>
+
+          <div class="topbar-tools">
+            <button
+              class="theme-toggle-btn"
+              id="themeToggleBtn"
+              type="button"
+              title="Toggle dark mode"
+            >
+              <i class="bi bi-moon-fill"></i>
+            </button>
+
+            <button
+              class="btn btn-custom btn-custom-primary"
+              id="exportReportBtn"
+              type="button"
+            >
+              <i class="bi bi-download"></i>
+              Export Report
+            </button>
+          </div>
+        </div>
+
+        <div class="main-container">
+          <!-- SUMMARY CARDS -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="card card-custom report-stat h-100">
+                <div class="card-body">
+                  <div class="report-icon report-teal">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+
+                  <h2 id="employeeTotal">0</h2>
+
+                  <small> Total Employees </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card card-custom report-stat h-100">
+                <div class="card-body">
+                  <div class="report-icon report-green">
+                    <i class="bi bi-calendar-check-fill"></i>
+                  </div>
+
+                  <h2 id="attendanceTotal">0%</h2>
+
+                  <small> Attendance Rate </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card card-custom report-stat h-100">
+                <div class="card-body">
+                  <div class="report-icon report-coral">
+                    <i class="bi bi-graph-up-arrow"></i>
+                  </div>
+
+                  <h2 id="performanceTotal">0%</h2>
+
+                  <small> Average Performance </small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card card-custom report-stat h-100">
+                <div class="card-body">
+                  <div class="report-icon report-warning">
+                    <i class="bi bi-calendar2-event-fill"></i>
+                  </div>
+
+                  <h2 id="leaveTotal">0</h2>
+
+                  <small> Pending Leave </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPORT OVERVIEW -->
+          <div class="row g-4 mb-4">
+            <!-- ATTENDANCE -->
+            <div class="col-lg-6">
+              <div class="card card-custom h-100">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                  >
+                    <div>
+                      <h5 class="fw-bold mb-1">Attendance Report</h5>
+
+                      <p class="text-muted small mb-0">
+                        Employee attendance overview.
+                      </p>
+                    </div>
+
+                    <i class="bi bi-calendar-check-fill text-primary fs-4"></i>
+                  </div>
+
+                  <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="small"> Attendance rate </span>
+
+                      <strong id="attendancePercentage" class="small">
+                        0%
+                      </strong>
+                    </div>
+
+                    <div class="report-progress">
+                      <div
+                        id="attendanceProgress"
+                        class="report-progress-fill"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Present </small>
+
+                        <h6 id="presentCount" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Absent </small>
+
+                        <h6 id="absentCount" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Late </small>
+
+                        <h6 id="lateCount" class="mt-1">0</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PERFORMANCE -->
+            <div class="col-lg-6">
+              <div class="card card-custom h-100">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                  >
+                    <div>
+                      <h5 class="fw-bold mb-1">Performance Report</h5>
+
+                      <p class="text-muted small mb-0">
+                        Employee performance overview.
+                      </p>
+                    </div>
+
+                    <i class="bi bi-graph-up-arrow text-primary fs-4"></i>
+                  </div>
+
+                  <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="small"> Average score </span>
+
+                      <strong id="performancePercentage" class="small">
+                        0%
+                      </strong>
+                    </div>
+
+                    <div class="report-progress">
+                      <div
+                        id="performanceProgress"
+                        class="report-progress-fill"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="report-item">
+                        <small> High performers </small>
+
+                        <h6 id="highPerformers" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-6">
+                      <div class="report-item">
+                        <small> Needs improvement </small>
+
+                        <h6 id="lowPerformers" class="mt-1">0</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEAVE + PAYROLL -->
+          <div class="row g-4 mb-4">
+            <!-- LEAVE REPORT -->
+            <div class="col-lg-6">
+              <div class="card card-custom h-100">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                  >
+                    <div>
+                      <h5 class="fw-bold mb-1">Leave Report</h5>
+
+                      <p class="text-muted small mb-0">
+                        Current employee leave requests.
+                      </p>
+                    </div>
+
+                    <i class="bi bi-calendar2-x text-primary fs-4"></i>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Pending </small>
+
+                        <h6 id="pendingLeave" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Approved </small>
+
+                        <h6 id="approvedLeave" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-4">
+                      <div class="report-item">
+                        <small> Rejected </small>
+
+                        <h6 id="rejectedLeave" class="mt-1">0</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAYROLL REPORT -->
+            <div class="col-lg-6">
+              <div class="card card-custom h-100">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                  >
+                    <div>
+                      <h5 class="fw-bold mb-1">Payroll Report</h5>
+
+                      <p class="text-muted small mb-0">
+                        Payroll information from the system.
+                      </p>
+                    </div>
+
+                    <i class="bi bi-cash-stack text-primary fs-4"></i>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="report-item">
+                        <small> Payroll records </small>
+
+                        <h6 id="payrollRecords" class="mt-1">0</h6>
+                      </div>
+                    </div>
+
+                    <div class="col-6">
+                      <div class="report-item">
+                        <small> Total payroll </small>
+
+                        <h6 id="totalPayroll" class="mt-1">R0.00</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EMPLOYEE REPORT TABLE -->
+          <div class="card card-custom">
+            <div class="card-body">
+              <div
+                class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+              >
+                <div>
+                  <h5 class="fw-bold mb-1">Employee Summary</h5>
+
+                  <p class="text-muted small mb-0">
+                    Quick overview of employee information.
+                  </p>
+                </div>
+
+                <div>
+                  <input
+                    type="text"
+                    id="reportSearch"
+                    class="form-control"
+                    placeholder="Search employee..."
+                  />
+                </div>
+              </div>
+
+              <div class="table-responsive report-table-wrapper">
+                <table class="table custom-table-styles align-middle">
+                  <thead>
+                    <tr>
+                      <th>Employee</th>
+
+                      <th>ID</th>
+
+                      <th>Attendance</th>
+
+                      <th>Performance</th>
+
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="employeeReportTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="dummy-data.js"></script>
+
+    <script>
+      /* =====================================================
+         THEME
+         ===================================================== */
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle("dark-mode", isDark);
+
+        localStorage.setItem("darkMode", isDark ? "true" : "false");
+
+        themeToggleBtn.innerHTML = isDark
+          ? '<i class="bi bi-sun-fill"></i>'
+          : '<i class="bi bi-moon-fill"></i>';
+      }
+
+      applyTheme(localStorage.getItem("darkMode") === "true");
+
+      themeToggleBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      /* =====================================================
+         SIDEBAR
+         ===================================================== */
+
+      document
+        .getElementById("mobile-toggle")
+        ?.addEventListener("click", () => {
+          document.getElementById("wrapper").classList.toggle("toggled");
+        });
+
+      document
+        .getElementById("sidebar-toggle-btn")
+        ?.addEventListener("click", () => {
+          document.getElementById("wrapper").classList.toggle("toggled");
+        });
+
+      /* =====================================================
+         DATA
+         ===================================================== */
+
+      const data = window.dummyData || {};
+
+      const employees = Array.isArray(data.employees) ? data.employees : [];
+
+      const attendance = Array.isArray(data.attendance) ? data.attendance : [];
+
+      const performance = Array.isArray(data.performance)
+        ? data.performance
+        : [];
+
+      const leave = Array.isArray(data.leave) ? data.leave : [];
+
+      const payroll = Array.isArray(data.payroll) ? data.payroll : [];
+
+      /* =====================================================
+         HELPERS
+         ===================================================== */
+
+      function numberValue(value) {
+        const number = Number(value);
+
+        return Number.isFinite(number) ? number : 0;
+      }
+
+      function getScore(record) {
+        const value =
+          record?.score ??
+          record?.Score ??
+          record?.rating ??
+          record?.Rating ??
+          record?.performanceScore ??
+          record?.performance ??
+          0;
+
+        let score = numberValue(value);
+
+        if (score > 0 && score <= 5) {
+          score = (score / 5) * 100;
+        }
+
+        return Math.min(100, Math.max(0, Math.round(score)));
+      }
+
+      function getStatus(record) {
+        return String(record?.status ?? record?.Status ?? "").toLowerCase();
+      }
+
+      function getEmployeeName(record) {
+        return (
+          record?.name ??
+          record?.Name ??
+          record?.employeeName ??
+          record?.EmployeeName ??
+          "Unknown Employee"
+        );
+      }
+
+      function getEmployeeId(record) {
+        return (
+          record?.id ??
+          record?.ID ??
+          record?.employeeId ??
+          record?.EmployeeID ??
+          "-"
+        );
+      }
+
+      /* =====================================================
+         EMPLOYEE TOTAL
+         ===================================================== */
+
+      document.getElementById("employeeTotal").textContent = employees.length;
+
+      /* =====================================================
+         ATTENDANCE
+         ===================================================== */
+
+      const present = attendance.filter((item) =>
+        getStatus(item).includes("present"),
+      ).length;
+
+      const absent = attendance.filter((item) =>
+        getStatus(item).includes("absent"),
+      ).length;
+
+      const late = attendance.filter((item) =>
+        getStatus(item).includes("late"),
+      ).length;
+
+      const attendanceTotal = present + absent;
+
+      const attendanceRate =
+        attendanceTotal > 0 ? Math.round((present / attendanceTotal) * 100) : 0;
+
+      document.getElementById("attendanceTotal").textContent =
+        `${attendanceRate}%`;
+
+      document.getElementById("attendancePercentage").textContent =
+        `${attendanceRate}%`;
+
+      document.getElementById("attendanceProgress").style.width =
+        `${attendanceRate}%`;
+
+      document.getElementById("presentCount").textContent = present;
+
+      document.getElementById("absentCount").textContent = absent;
+
+      document.getElementById("lateCount").textContent = late;
+
+      /* =====================================================
+         PERFORMANCE
+         ===================================================== */
+
+      const performanceScores = performance
+        .map(getScore)
+        .filter((score) => score > 0);
+
+      const averagePerformance =
+        performanceScores.length > 0
+          ? Math.round(
+              performanceScores.reduce((sum, score) => sum + score, 0) /
+                performanceScores.length,
+            )
+          : 0;
+
+      const highPerformers = performanceScores.filter(
+        (score) => score >= 85,
+      ).length;
+
+      const lowPerformers = performanceScores.filter(
+        (score) => score < 50,
+      ).length;
+
+      document.getElementById("performanceTotal").textContent =
+        `${averagePerformance}%`;
+
+      document.getElementById("performancePercentage").textContent =
+        `${averagePerformance}%`;
+
+      document.getElementById("performanceProgress").style.width =
+        `${averagePerformance}%`;
+
+      document.getElementById("highPerformers").textContent = highPerformers;
+
+      document.getElementById("lowPerformers").textContent = lowPerformers;
+
+      /* =====================================================
+         LEAVE
+         ===================================================== */
+
+      const pendingLeave = leave.filter((item) =>
+        getStatus(item).includes("pending"),
+      ).length;
+
+      const approvedLeave = leave.filter((item) =>
+        getStatus(item).includes("approved"),
+      ).length;
+
+      const rejectedLeave = leave.filter((item) =>
+        getStatus(item).includes("rejected"),
+      ).length;
+
+      document.getElementById("leaveTotal").textContent = pendingLeave;
+
+      document.getElementById("pendingLeave").textContent = pendingLeave;
+
+      document.getElementById("approvedLeave").textContent = approvedLeave;
+
+      document.getElementById("rejectedLeave").textContent = rejectedLeave;
+
+      /* =====================================================
+         PAYROLL
+         ===================================================== */
+
+      document.getElementById("payrollRecords").textContent = payroll.length;
+
+      let totalPayroll = 0;
+
+      payroll.forEach((item) => {
+        totalPayroll += numberValue(
+          item.salary ??
+            item.Salary ??
+            item.finalSalary ??
+            item.FinalSalary ??
+            item.netSalary ??
+            item.NetSalary ??
+            0,
+        );
+      });
+
+      document.getElementById("totalPayroll").textContent =
+        `R${totalPayroll.toLocaleString("en-ZA", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`;
+
+      /* =====================================================
+         EMPLOYEE SUMMARY
+         ===================================================== */
+
+      const reportTable = document.getElementById("employeeReportTable");
+
+      function renderEmployeeReport(searchTerm = "") {
+        const search = searchTerm.trim().toLowerCase();
+
+        const filtered = employees.filter((employee) => {
+          const name = String(getEmployeeName(employee)).toLowerCase();
+
+          const id = String(getEmployeeId(employee)).toLowerCase();
+
+          return name.includes(search) || id.includes(search);
+        });
+
+        reportTable.innerHTML = "";
+
+        filtered.forEach((employee) => {
+          const id = getEmployeeId(employee);
+
+          const name = getEmployeeName(employee);
+
+          const employeeAttendance = attendance.filter(
+            (record) => String(getEmployeeId(record)) === String(id),
+          );
+
+          const employeePresent = employeeAttendance.filter((record) =>
+            getStatus(record).includes("present"),
+          ).length;
+
+          const employeeAttendanceRate =
+            employeeAttendance.length > 0
+              ? Math.round((employeePresent / employeeAttendance.length) * 100)
+              : 0;
+
+          const employeePerformance = performance.find(
+            (record) => String(getEmployeeId(record)) === String(id),
+          );
+
+          const score = employeePerformance ? getScore(employeePerformance) : 0;
+
+          const status =
+            score >= 85
+              ? "Excellent"
+              : score >= 70
+                ? "Good"
+                : score >= 50
+                  ? "Satisfactory"
+                  : "Needs Review";
+
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+
+              <td>
+                <strong>
+                  ${name}
+                </strong>
+              </td>
+
+              <td>
+                ${id}
+              </td>
+
+              <td>
+                ${employeeAttendanceRate}%
+              </td>
+
+              <td>
+                ${score}%
+              </td>
+
+              <td>
+
+                <span
+                  class="badge ${
+                    score >= 85
+                      ? "bg-soft-success text-success"
+                      : score >= 70
+                        ? "bg-soft-primary text-primary"
+                        : score >= 50
+                          ? "bg-soft-warning text-warning"
+                          : "bg-soft-danger text-danger"
+                  }"
+                >
+                  ${status}
+                </span>
+
+              </td>
+
+            `;
+
+          reportTable.appendChild(row);
+        });
+
+        if (filtered.length === 0) {
+          reportTable.innerHTML = `
+
+            <tr>
+
+              <td
+                colspan="5"
+                class="text-center py-5 text-muted"
+              >
+
+                <i
+                  class="bi bi-file-earmark-x fs-3 d-block mb-2"
+                ></i>
+
+                No employee records found.
+
+              </td>
+
+            </tr>
+
+          `;
+        }
+      }
+
+      renderEmployeeReport();
+
+      document
+        .getElementById("reportSearch")
+        .addEventListener("input", (event) => {
+          renderEmployeeReport(event.target.value);
+        });
+
+      /* =====================================================
+         EXPORT REPORT
+         ===================================================== */
+
+      document
+        .getElementById("exportReportBtn")
+        .addEventListener("click", () => {
+          const rows = [
+            ["Employee", "ID", "Attendance", "Performance", "Status"],
+          ];
+
+          employees.forEach((employee) => {
+            const id = getEmployeeId(employee);
+
+            const name = getEmployeeName(employee);
+
+            const employeeAttendance = attendance.filter(
+              (record) => String(getEmployeeId(record)) === String(id),
+            );
+
+            const employeePresent = employeeAttendance.filter((record) =>
+              getStatus(record).includes("present"),
+            ).length;
+
+            const employeeAttendanceRate =
+              employeeAttendance.length > 0
+                ? Math.round(
+                    (employeePresent / employeeAttendance.length) * 100,
+                  )
+                : 0;
+
+            const employeePerformance = performance.find(
+              (record) => String(getEmployeeId(record)) === String(id),
+            );
+
+            const score = employeePerformance
+              ? getScore(employeePerformance)
+              : 0;
+
+            const status =
+              score >= 85
+                ? "Excellent"
+                : score >= 70
+                  ? "Good"
+                  : score >= 50
+                    ? "Satisfactory"
+                    : "Needs Review";
+
+            rows.push([
+              name,
+              id,
+              `${employeeAttendanceRate}%`,
+              `${score}%`,
+              status,
+            ]);
+          });
+
+          const csv = rows
+            .map((row) =>
+              row
+                .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+                .join(","),
+            )
+            .join("\n");
+
+          const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;",
+          });
+
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement("a");
+
+          link.href = url;
+
+          link.download = "HRFlow-Report.csv";
+
+          document.body.appendChild(link);
+
+          link.click();
+
+          document.body.removeChild(link);
+
+          URL.revokeObjectURL(url);
+        });
+    </script>
+  </body>
+</html>

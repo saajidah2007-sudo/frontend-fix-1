@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>HRFlow | Performance</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* =====================================================
+         PERFORMANCE PAGE
+         ===================================================== */
+
+      .performance-stat-card {
+        min-height: 150px;
+      }
+
+      .performance-stat-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+      }
+
+      .performance-stat-card h2 {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .performance-stat-card small {
+        color: var(--muted);
+      }
+
+      .performance-header-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(18, 118, 107, 0.1);
+        color: var(--primary);
+      }
+
+      .performance-score {
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .performance-progress {
+        height: 7px;
+        border-radius: 20px;
+      }
+
+      .performance-table-wrapper {
+        overflow-x: auto;
+      }
+
+      .performance-empty {
+        padding: 50px 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .performance-empty i {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .review-badge {
+        min-width: 90px;
+        display: inline-flex;
+        justify-content: center;
+      }
+
+      .goal-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        height: 100%;
+      }
+
+      .goal-card h6 {
+        font-weight: 700;
+      }
+
+      .goal-card p {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .performance-filter-card {
+        border-radius: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =====================================================
+         THEME
+         ===================================================== -->
+
+    <script>
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+
+    <div id="wrapper">
+      <!-- ===================================================
+           SIDEBAR
+           =================================================== -->
+
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo-box">
+            <i class="bi bi-buildings-fill"></i>
+          </div>
+
+          <div class="sidebar-brand-text">
+            <span class="brand-name"> HR<span>Flow</span> </span>
+
+            <span class="brand-sub"> Modern HR Platform </span>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="dashboard.html">
+              <i class="bi bi-grid-1x2-fill"></i>
+
+              <span> Dashboard </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="employees.html">
+              <i class="bi bi-people-fill"></i>
+
+              <span> Employees </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="attendance.html">
+              <i class="bi bi-calendar-check-fill"></i>
+
+              <span> Attendance </span>
+            </a>
+          </li>
+
+          <!-- ACTIVE PERFORMANCE -->
+
+          <li class="sidebar-item">
+            <a class="sidebar-link active" href="Performance.html">
+              <i class="bi bi-graph-up-arrow"></i>
+
+              <span> Performance </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="payroll.html">
+              <i class="bi bi-cash-stack"></i>
+
+              <span> Payroll </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="leave.html">
+              <i class="bi bi-calendar2-x"></i>
+
+              <span> Leave </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="reports.html">
+              <i class="bi bi-bar-chart-line-fill"></i>
+
+              <span> Reports </span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a class="sidebar-link" href="settings.html">
+              <i class="bi bi-gear-fill"></i>
+
+              <span> Settings </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <button
+            id="sidebar-toggle-btn"
+            class="sidebar-collapse-btn"
+            title="Toggle Sidebar"
+            type="button"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ===================================================
+           MAIN CONTENT
+           =================================================== -->
+
+      <main id="page-content-wrapper">
+        <!-- TOPBAR -->
+
+        <div class="content-topbar">
+          <div class="page-titles">
+            <button
+              class="btn btn-sm btn-custom-outline mobile-menu-btn mb-2"
+              id="mobile-toggle"
+              type="button"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+
+            <h1>Performance</h1>
+
+            <p>Track employee performance, goals and review progress.</p>
+          </div>
+
+          <div class="topbar-tools">
+            <button
+              class="theme-toggle-btn"
+              id="themeToggleBtn"
+              type="button"
+              title="Toggle dark mode"
+            >
+              <i class="bi bi-moon-fill"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================
+             MAIN CONTAINER
+             ================================================= -->
+
+        <div class="main-container">
+          <!-- =================================================
+               STATISTICS
+               ================================================= -->
+
+          <div class="row g-4 mb-4">
+            <!-- Average Performance -->
+
+            <div class="col-md-3">
+              <div class="card card-custom performance-stat-card h-100">
+                <div class="card-body">
+                  <div class="performance-stat-icon bg-soft-primary">
+                    <i class="bi bi-star-fill text-primary"></i>
+                  </div>
+
+                  <h2 id="averageScore">0%</h2>
+
+                  <small> Average Performance </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- High Performers -->
+
+            <div class="col-md-3">
+              <div class="card card-custom performance-stat-card h-100">
+                <div class="card-body">
+                  <div class="performance-stat-icon bg-soft-success">
+                    <i class="bi bi-trophy-fill text-success"></i>
+                  </div>
+
+                  <h2 id="highPerformers">0</h2>
+
+                  <small> High Performers </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Needs Improvement -->
+
+            <div class="col-md-3">
+              <div class="card card-custom performance-stat-card h-100">
+                <div class="card-body">
+                  <div class="performance-stat-icon bg-soft-warning">
+                    <i class="bi bi-arrow-up-circle-fill text-warning"></i>
+                  </div>
+
+                  <h2 id="needsImprovement">0</h2>
+
+                  <small> Need Improvement </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews -->
+
+            <div class="col-md-3">
+              <div class="card card-custom performance-stat-card h-100">
+                <div class="card-body">
+                  <div class="performance-stat-icon bg-soft-danger">
+                    <i class="bi bi-clipboard-check-fill text-danger"></i>
+                  </div>
+
+                  <h2 id="completedReviews">0</h2>
+
+                  <small> Reviews Completed </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               FILTERS
+               ================================================= -->
+
+          <div class="card card-custom performance-filter-card mb-4">
+            <div class="card-body">
+              <div class="row g-3 align-items-end">
+                <!-- Search -->
+
+                <div class="col-md-5">
+                  <label for="performanceSearch" class="form-label fw-semibold">
+                    Search Employee
+                  </label>
+
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      id="performanceSearch"
+                      class="form-control"
+                      placeholder="Search by employee name or ID..."
+                    />
+                  </div>
+                </div>
+
+                <!-- Performance Level -->
+
+                <div class="col-md-3">
+                  <label for="performanceFilter" class="form-label fw-semibold">
+                    Performance Level
+                  </label>
+
+                  <select id="performanceFilter" class="form-select">
+                    <option value="all">All Levels</option>
+
+                    <option value="high">High Performer</option>
+
+                    <option value="average">Meets Expectations</option>
+
+                    <option value="low">Needs Improvement</option>
+                  </select>
+                </div>
+
+                <!-- Reset -->
+
+                <div class="col-md-4">
+                  <button
+                    type="button"
+                    class="btn btn-custom btn-custom-outline w-100"
+                    id="resetFilters"
+                  >
+                    <i class="bi bi-arrow-counterclockwise"></i>
+
+                    Reset Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               PERFORMANCE TABLE
+               ================================================= -->
+
+          <div class="card card-custom mb-4">
+            <div class="card-body">
+              <div
+                class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+              >
+                <div class="d-flex align-items-center gap-3">
+                  <div class="performance-header-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                  </div>
+
+                  <div>
+                    <h5 class="fw-bold mb-1">Employee Performance</h5>
+
+                    <p class="text-muted mb-0 small">
+                      Review employee performance and progress.
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  class="badge bg-soft-primary text-primary"
+                  id="recordCount"
+                >
+                  0 employees
+                </span>
+              </div>
+
+              <div class="table-responsive performance-table-wrapper">
+                <table class="table custom-table-styles align-middle">
+                  <thead>
+                    <tr>
+                      <th>Employee</th>
+
+                      <th>Department</th>
+
+                      <th>Performance</th>
+
+                      <th>Goal Progress</th>
+
+                      <th>Review Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="performanceTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               PERFORMANCE AREAS
+               ================================================= -->
+
+          <div class="card card-custom">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="performance-header-icon">
+                  <i class="bi bi-bullseye"></i>
+                </div>
+
+                <div>
+                  <h5 class="fw-bold mb-1">Performance Areas</h5>
+
+                  <p class="text-muted mb-0 small">
+                    Key areas HR can use when reviewing employee performance.
+                  </p>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <div class="goal-card">
+                    <i class="bi bi-check2-circle text-primary fs-4"></i>
+
+                    <h6 class="mt-3">Goal Achievement</h6>
+
+                    <p class="mb-0">
+                      Track whether employees are meeting their assigned goals
+                      and targets.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="goal-card">
+                    <i class="bi bi-people-fill text-primary fs-4"></i>
+
+                    <h6 class="mt-3">Teamwork</h6>
+
+                    <p class="mb-0">
+                      Evaluate collaboration, communication and contribution to
+                      team objectives.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="goal-card">
+                    <i
+                      class="bi bi-lightning-charge-fill text-primary fs-4"
+                    ></i>
+
+                    <h6 class="mt-3">Productivity</h6>
+
+                    <p class="mb-0">
+                      Monitor productivity, quality of work and consistent
+                      achievement of responsibilities.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         BOOTSTRAP
+         ===================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- =====================================================
+         LECTURER DATA
+         ===================================================== -->
+
+    <script src="dummy-data.js"></script>
+
+    <!-- =====================================================
+         PERFORMANCE JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+      /* =====================================================
+         THEME
+         ===================================================== */
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle("dark-mode", isDark);
+
+        localStorage.setItem("darkMode", isDark ? "true" : "false");
+
+        if (themeToggleBtn) {
+          themeToggleBtn.innerHTML = isDark
+            ? '<i class="bi bi-sun-fill"></i>'
+            : '<i class="bi bi-moon-fill"></i>';
+        }
+      }
+
+      applyTheme(localStorage.getItem("darkMode") === "true");
+
+      themeToggleBtn?.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"));
+      });
+
+      /* =====================================================
+         SIDEBAR
+         ===================================================== */
+
+      document
+        .getElementById("mobile-toggle")
+        ?.addEventListener("click", () => {
+          document.getElementById("wrapper").classList.toggle("toggled");
+        });
+
+      document
+        .getElementById("sidebar-toggle-btn")
+        ?.addEventListener("click", () => {
+          document.getElementById("wrapper").classList.toggle("toggled");
+        });
+
+      /* =====================================================
+         PERFORMANCE DATA
+         ===================================================== */
+
+      /*
+        Performance is separate from attendance.
+
+        We intentionally do NOT treat attendance as
+        performance.
+
+        The page uses a performance dataset stored locally
+        for the front-end prototype.
+      */
+
+      const defaultPerformanceData = [
+        {
+          id: "EMP001",
+          name: "Employee 1",
+          department: "Administration",
+          score: 92,
+          goalProgress: 95,
+          review: "Completed",
+        },
+
+        {
+          id: "EMP002",
+          name: "Employee 2",
+          department: "Finance",
+          score: 86,
+          goalProgress: 88,
+          review: "Completed",
+        },
+
+        {
+          id: "EMP003",
+          name: "Employee 3",
+          department: "Human Resources",
+          score: 78,
+          goalProgress: 76,
+          review: "Pending",
+        },
+
+        {
+          id: "EMP004",
+          name: "Employee 4",
+          department: "Operations",
+          score: 68,
+          goalProgress: 61,
+          review: "Pending",
+        },
+
+        {
+          id: "EMP005",
+          name: "Employee 5",
+          department: "Technology",
+          score: 94,
+          goalProgress: 97,
+          review: "Completed",
+        },
+      ];
+
+      let performanceData = [];
+
+      /*
+        If performance data already exists
+        in dummyData, use it.
+
+        Otherwise use the prototype
+        performance records above.
+      */
+
+      if (Array.isArray(window.dummyData?.performance)) {
+        performanceData = window.dummyData.performance;
+      } else {
+        performanceData = defaultPerformanceData;
+      }
+
+      /* =====================================================
+         ELEMENTS
+         ===================================================== */
+
+      const performanceTable = document.getElementById("performanceTable");
+
+      const searchInput = document.getElementById("performanceSearch");
+
+      const performanceFilter = document.getElementById("performanceFilter");
+
+      const recordCount = document.getElementById("recordCount");
+
+      /* =====================================================
+         PERFORMANCE LEVEL
+         ===================================================== */
+
+      function getPerformanceLevel(score) {
+        const number = Number(score) || 0;
+
+        if (number >= 85) {
+          return "high";
+        }
+
+        if (number >= 70) {
+          return "average";
+        }
+
+        return "low";
+      }
+
+      /* =====================================================
+         PERFORMANCE BADGE
+         ===================================================== */
+
+      function performanceBadge(score) {
+        const level = getPerformanceLevel(score);
+
+        if (level === "high") {
+          return `
+            <span class="badge bg-soft-success text-success">
+              High Performer
+            </span>
+          `;
+        }
+
+        if (level === "average") {
+          return `
+            <span class="badge bg-soft-primary text-primary">
+              Meets Expectations
+            </span>
+          `;
+        }
+
+        return `
+          <span class="badge bg-soft-warning text-warning">
+            Needs Improvement
+          </span>
+        `;
+      }
+
+      /* =====================================================
+         REVIEW BADGE
+         ===================================================== */
+
+      function reviewBadge(review) {
+        if (review === "Completed") {
+          return `
+            <span class="badge bg-soft-success text-success review-badge">
+              Completed
+            </span>
+          `;
+        }
+
+        return `
+          <span class="badge bg-soft-warning text-warning review-badge">
+            Pending
+          </span>
+        `;
+      }
+
+      /* =====================================================
+         RENDER PERFORMANCE
+         ===================================================== */
+
+      function renderPerformance() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+
+        const selectedLevel = performanceFilter.value;
+
+        const filtered = performanceData.filter((employee) => {
+          const name = String(employee.name || "").toLowerCase();
+
+          const id = String(employee.id || "").toLowerCase();
+
+          const level = getPerformanceLevel(employee.score);
+
+          const matchesSearch =
+            name.includes(searchTerm) || id.includes(searchTerm);
+
+          const matchesLevel =
+            selectedLevel === "all" || level === selectedLevel;
+
+          return matchesSearch && matchesLevel;
+        });
+
+        performanceTable.innerHTML = "";
+
+        filtered.forEach((employee) => {
+          const score = Number(employee.score) || 0;
+
+          const goalProgress = Number(employee.goalProgress) || 0;
+
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+
+              <td>
+
+                <div class="fw-semibold">
+                  ${employee.name || "-"}
+                </div>
+
+                <small class="text-muted">
+                  ${employee.id || "-"}
+                </small>
+
+              </td>
+
+
+              <td>
+
+                ${employee.department || "-"}
+
+              </td>
+
+
+              <td>
+
+                <div class="d-flex align-items-center gap-2">
+
+                  <span class="performance-score">
+                    ${score}%
+                  </span>
+
+                  ${performanceBadge(score)}
+
+                </div>
+
+
+                <div
+                  class="progress performance-progress mt-2"
+                  role="progressbar"
+                  aria-valuenow="${score}"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+
+                  <div
+                    class="progress-bar"
+                    style="width: ${Math.min(score, 100)}%"
+                  ></div>
+
+                </div>
+
+              </td>
+
+
+              <td>
+
+                <div class="d-flex align-items-center gap-2">
+
+                  <span class="small fw-semibold">
+                    ${goalProgress}%
+                  </span>
+
+                </div>
+
+
+                <div
+                  class="progress performance-progress mt-2"
+                >
+
+                  <div
+                    class="progress-bar"
+                    style="width: ${Math.min(goalProgress, 100)}%"
+                  ></div>
+
+                </div>
+
+              </td>
+
+
+              <td>
+
+                ${reviewBadge(employee.review)}
+
+              </td>
+
+            `;
+
+          performanceTable.appendChild(row);
+        });
+
+        if (filtered.length === 0) {
+          performanceTable.innerHTML = `
+
+            <tr>
+
+              <td
+                colspan="5"
+                class="performance-empty"
+              >
+
+                <i class="bi bi-person-x"></i>
+
+                <strong>
+                  No performance records found
+                </strong>
+
+                <div class="small mt-1">
+                  Try changing your search or performance filter.
+                </div>
+
+              </td>
+
+            </tr>
+
+          `;
+        }
+
+        recordCount.textContent = `${filtered.length} employee${
+          filtered.length === 1 ? "" : "s"
+        }`;
+      }
+
+      /* =====================================================
+         STATISTICS
+         ===================================================== */
+
+      function updateStatistics() {
+        const total = performanceData.length;
+
+        if (total === 0) {
+          document.getElementById("averageScore").textContent = "0%";
+
+          document.getElementById("highPerformers").textContent = "0";
+
+          document.getElementById("needsImprovement").textContent = "0";
+
+          document.getElementById("completedReviews").textContent = "0";
+
+          return;
+        }
+
+        const totalScore = performanceData.reduce(
+          (total, employee) => total + (Number(employee.score) || 0),
+          0,
+        );
+
+        const average = Math.round(totalScore / total);
+
+        const highPerformers = performanceData.filter(
+          (employee) => getPerformanceLevel(employee.score) === "high",
+        ).length;
+
+        const needsImprovement = performanceData.filter(
+          (employee) => getPerformanceLevel(employee.score) === "low",
+        ).length;
+
+        const completedReviews = performanceData.filter(
+          (employee) => employee.review === "Completed",
+        ).length;
+
+        document.getElementById("averageScore").textContent = `${average}%`;
+
+        document.getElementById("highPerformers").textContent = highPerformers;
+
+        document.getElementById("needsImprovement").textContent =
+          needsImprovement;
+
+        document.getElementById("completedReviews").textContent =
+          completedReviews;
+      }
+
+      /* =====================================================
+         FILTER EVENTS
+         ===================================================== */
+
+      searchInput?.addEventListener("input", renderPerformance);
+
+      performanceFilter?.addEventListener("change", renderPerformance);
+
+      /* =====================================================
+         RESET FILTERS
+         ===================================================== */
+
+      document.getElementById("resetFilters")?.addEventListener("click", () => {
+        searchInput.value = "";
+
+        performanceFilter.value = "all";
+
+        renderPerformance();
+      });
+
+      /* =====================================================
+         INITIALISE
+         ===================================================== */
+
+      updateStatistics();
+
+      renderPerformance();
+    </script>
+  </body>
+</html>
